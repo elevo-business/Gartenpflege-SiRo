@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gartenpflege SiRo — Dein Garten in besten Händen | Linnich & Umgebung</title>
+    <meta name="description" content="Professionelle Gartenpflege in Linnich und Umgebung. Heckenschnitt, Rasenpflege, Baumschnitt, Beetpflege und Gartengestaltung. Flexibel, zuverlässig, individuell.">
+    <meta property="og:title" content="Gartenpflege SiRo — Linnich & Umgebung">
+    <meta property="og:description" content="Professionelle Gartenpflege: Heckenschnitt, Rasenpflege, Baumschnitt und mehr. Jetzt kostenlos anfragen.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231B4332'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23D4A843' font-family='serif' font-size='16' font-weight='bold'>S</text></svg>">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* === RESET & VARIABLES === */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --green-deep: #1B4332;
+            --green-mid: #2D6A4F;
+            --green-soft: #40916C;
+            --green-light: #74C69D;
+            --green-pale: #D8F3DC;
+            --amber: #D4A843;
+            --amber-dark: #B8922E;
+            --amber-glow: rgba(212, 168, 67, .12);
+            --earth: #8B7355;
+            --earth-light: #C4A97D;
+            --bg: #FAFAF5;
+            --bg-warm: #F5F2EB;
+            --surface: #FFFFFF;
+            --surface-alt: #F0EDE5;
+            --border: rgba(27, 67, 50, .08);
+            --border-hover: rgba(27, 67, 50, .18);
+            --text: #2C3E2D;
+            --text-muted: #5A6B5C;
+            --text-dim: #8A9A8C;
+            --shadow-sm: 0 2px 8px rgba(27, 67, 50, .06);
+            --shadow-md: 0 8px 32px rgba(27, 67, 50, .08);
+            --shadow-lg: 0 16px 48px rgba(27, 67, 50, .12);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-pill: 100px;
+            --max-w: 1120px;
+            --font-h: 'Bitter', Georgia, serif;
+            --font-b: 'Work Sans', 'Segoe UI', sans-serif;
+        }
+
+        /* === HEADLINE SAFETY === */
+        h1, h2, h3, h4, h5, h6,
+        .hero-title, .section-title,
+        [class*="title"], [class*="heading"] {
+            word-spacing: normal !important;
+            white-space: normal;
+            overflow-wrap: break-word;
+            text-rendering: optimizeLegibility;
+        }
+        h1 span, h2 span, h3 span,
+        .hero-title span, .section-title span {
+            display: inline;
+            word-spacing: normal;
+        }
+        .word-reveal span {
+            display: inline-block;
+            margin-right: 0.25em;
+        }
+        .word-reveal span:last-child {
+            margin-right: 0;
+        }
+
+        /* === BASE === */
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: var(--font-b);
+            font-weight: 300;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: var(--green-mid); text-decoration: none; transition: color .3s; }
+        a:hover { color: var(--green-deep); }
+
+        /* === SCROLL PROGRESS === */
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px; z-index: 9999;
+            background: linear-gradient(90deg, var(--green-mid), var(--amber));
+            width: 0%; transition: width .1s linear;
+        }
+
+        /* === GRAIN OVERLAY === */
+        .grain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9998; opacity: .025;
+        }
+
+        /* === NAV === */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 16px 24px;
+            background: rgba(250, 250, 245, .92);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            transition: all .4s ease;
+        }
+        .nav.scrolled {
+            padding: 10px 24px;
+            box-shadow: var(--shadow-sm);
+        }
+        .nav-inner {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 12px;
+            text-decoration: none; color: var(--green-deep);
+        }
+        .nav-logo-icon {
+            width: 40px; height: 40px;
+            background: var(--green-deep);
+            border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        .nav-logo-icon::after {
+            content: '';
+            position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.15), transparent 60%);
+        }
+        .nav-logo-icon svg {
+            width: 22px; height: 22px; color: var(--amber); position: relative; z-index: 1;
+        }
+        .nav-logo-text {
+            font-family: var(--font-h);
+            font-weight: 700; font-size: 18px;
+            letter-spacing: .02em;
+        }
+        .nav-logo-text .siro-accent { color: var(--green-soft); }
+        .nav-links { display: flex; gap: 28px; align-items: center; }
+        .nav-links a {
+            font-size: 14px; font-weight: 500; color: var(--text-muted);
+            transition: color .3s; letter-spacing: .01em;
+        }
+        .nav-links a:hover { color: var(--green-deep); }
+        .nav-cta {
+            background: var(--green-deep); color: #fff !important;
+            padding: 10px 24px; border-radius: var(--radius-pill);
+            font-weight: 500; font-size: 13.5px;
+            transition: all .3s ease;
+            box-shadow: 0 4px 16px rgba(27, 67, 50, .2);
+        }
+        .nav-cta:hover {
+            background: var(--green-mid);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(27, 67, 50, .25);
+        }
+
+        /* === HERO === */
+        .hero {
+            padding: 140px 24px 80px;
+            position: relative;
+            overflow: hidden;
+            min-height: 90vh;
+            display: flex; align-items: center;
+        }
+        .hero-bg-pattern {
+            position: absolute; top: 0; right: 0; bottom: 0;
+            width: 55%; z-index: 0;
+            background:
+                radial-gradient(ellipse at 80% 50%, rgba(116, 198, 157, .08) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 80%, rgba(212, 168, 67, .05) 0%, transparent 50%);
+        }
+        .hero-leaf {
+            position: absolute;
+            opacity: .04;
+            font-size: 200px;
+            color: var(--green-mid);
+            z-index: 0;
+            animation: leafFloat 12s ease-in-out infinite;
+        }
+        .hero-leaf-1 { top: 10%; right: 15%; animation-delay: 0s; }
+        .hero-leaf-2 { bottom: 15%; right: 30%; font-size: 140px; animation-delay: -4s; }
+        .hero-leaf-3 { top: 40%; right: 5%; font-size: 100px; animation-delay: -8s; }
+        @keyframes leafFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-20px) rotate(5deg) scale(1.02); }
+        }
+        .hero-inner {
+            max-width: var(--max-w); margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px; align-items: center;
+            position: relative; z-index: 1;
+        }
+        .hero-content { display: block; }
+        .hero-eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 12px; font-weight: 600; letter-spacing: .14em;
+            text-transform: uppercase; color: var(--green-soft);
+            margin-bottom: 20px;
+            background: var(--green-pale);
+            padding: 6px 16px; border-radius: var(--radius-pill);
+        }
+        .hero-eyebrow i { width: 14px; height: 14px; }
+        .hero-title {
+            font-family: var(--font-h);
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 700; line-height: 1.12;
+            color: var(--green-deep);
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+        }
+        .hero-title .highlight {
+            color: var(--green-soft);
+            position: relative;
+        }
+        .hero-title .highlight::after {
+            content: '';
+            position: absolute; bottom: 2px; left: 0; right: 0;
+            height: 8px; background: var(--amber-glow);
+            border-radius: 4px; z-index: -1;
+        }
+        .hero-sub {
+            font-size: 17px; color: var(--text-muted);
+            line-height: 1.7; margin-bottom: 32px;
+            max-width: 480px;
+        }
+        .hero-ctas {
+            display: flex; gap: 14px; flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--green-deep); color: #fff;
+            padding: 14px 32px; border-radius: var(--radius-pill);
+            font-family: var(--font-b); font-weight: 500; font-size: 15px;
+            border: none; cursor: pointer;
+            transition: all .3s ease;
+            box-shadow: 0 4px 20px rgba(27, 67, 50, .2);
+        }
+        .btn-primary:hover {
+            background: var(--green-mid); color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px rgba(27, 67, 50, .25);
+        }
+        .btn-primary i { width: 18px; height: 18px; }
+        .btn-secondary {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: transparent; color: var(--green-deep);
+            padding: 14px 28px; border-radius: var(--radius-pill);
+            font-family: var(--font-b); font-weight: 500; font-size: 15px;
+            border: 1.5px solid var(--border-hover);
+            cursor: pointer; transition: all .3s ease;
+        }
+        .btn-secondary:hover {
+            border-color: var(--green-mid);
+            background: rgba(27, 67, 50, .03);
+            transform: translateY(-2px);
+        }
+        .btn-secondary i { width: 18px; height: 18px; }
+        .hero-trust {
+            display: flex; gap: 24px; flex-wrap: wrap;
+        }
+        .hero-trust-item {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 13px; color: var(--text-dim);
+        }
+        .hero-trust-item i { width: 16px; height: 16px; color: var(--green-soft); }
+        .hero-visual {
+            position: relative;
+        }
+        .hero-image-wrapper {
+            border-radius: 24px; overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            aspect-ratio: 4/5;
+        }
+        .hero-image-wrapper img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        .hero-image-wrapper::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(27, 67, 50, .15));
+            pointer-events: none;
+        }
+        .hero-badge {
+            position: absolute; bottom: -20px; left: -20px;
+            background: var(--surface);
+            padding: 16px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            display: flex; align-items: center; gap: 12px;
+            z-index: 2;
+        }
+        .hero-badge-icon {
+            width: 44px; height: 44px;
+            background: var(--amber-glow);
+            border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .hero-badge-icon i { color: var(--amber); width: 22px; height: 22px; }
+        .hero-badge-text { font-size: 13px; }
+        .hero-badge-text strong { display: block; color: var(--green-deep); font-weight: 600; }
+        .hero-badge-text span { color: var(--text-dim); }
+
+        /* === ATMOSPHERE BAND === */
+        .atmo-band {
+            background: var(--green-deep);
+            padding: 56px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .atmo-band::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(116, 198, 157, .08), transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(212, 168, 67, .06), transparent 50%);
+        }
+        .atmo-quote {
+            max-width: 720px; margin: 0 auto;
+            font-family: var(--font-h);
+            font-size: clamp(20px, 3vw, 28px);
+            color: rgba(255,255,255,.9);
+            line-height: 1.4;
+            position: relative;
+            font-weight: 400;
+        }
+        .atmo-quote .q-accent { color: var(--amber); }
+
+        /* === SECTION BASE === */
+        .section { padding: 100px 24px; }
+        .section-inner { max-width: var(--max-w); margin: 0 auto; }
+        .section-label {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 11px; font-weight: 600;
+            letter-spacing: .16em; text-transform: uppercase;
+            color: var(--green-soft);
+            margin-bottom: 16px;
+        }
+        .section-label i { width: 14px; height: 14px; }
+        .section-title {
+            font-family: var(--font-h);
+            font-size: clamp(26px, 3.8vw, 40px);
+            font-weight: 700; color: var(--green-deep);
+            line-height: 1.15; margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+        .section-sub {
+            font-size: 16px; color: var(--text-muted);
+            max-width: 560px; line-height: 1.7;
+        }
+
+        /* === PROBLEM SECTION === */
+        .problem { background: var(--bg-warm); }
+        .problem-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 20px; margin-top: 48px;
+        }
+        .problem-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            transition: all .4s ease;
+        }
+        .problem-card:hover {
+            border-color: rgba(212, 168, 67, .3);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .problem-icon {
+            width: 48px; height: 48px;
+            background: rgba(245, 158, 11, .08);
+            border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 20px;
+        }
+        .problem-icon i { width: 24px; height: 24px; color: #F59E0B; }
+        .problem-card h3 {
+            font-family: var(--font-h);
+            font-size: 18px; font-weight: 600;
+            color: var(--green-deep);
+            margin-bottom: 10px;
+        }
+        .problem-card p {
+            font-size: 14.5px; color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* === SERVICES === */
+        .services-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 20px; margin-top: 48px;
+        }
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            transition: all .4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--green-soft), transparent);
+            opacity: 0; transition: opacity .4s;
+        }
+        .service-card:hover::before { opacity: 1; }
+        .service-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+        .service-icon {
+            width: 52px; height: 52px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 20px;
+        }
+        .service-icon i { width: 26px; height: 26px; }
+        .service-icon.green { background: rgba(45, 106, 79, .08); }
+        .service-icon.green i { color: var(--green-mid); }
+        .service-icon.amber { background: var(--amber-glow); }
+        .service-icon.amber i { color: var(--amber); }
+        .service-icon.earth { background: rgba(139, 115, 85, .08); }
+        .service-icon.earth i { color: var(--earth); }
+        .service-card h3 {
+            font-family: var(--font-h);
+            font-size: 18px; font-weight: 600;
+            color: var(--green-deep);
+            margin-bottom: 10px;
+        }
+        .service-card p {
+            font-size: 14.5px; color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* === SIGNATURE FEATURE: SEASONAL GARDEN CHECK === */
+        .gartencheck { background: var(--bg-warm); }
+        .gartencheck-container {
+            margin-top: 48px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .season-tabs {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            border-bottom: 1px solid var(--border);
+        }
+        .season-tab {
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all .3s;
+            border: none;
+            background: transparent;
+            font-family: var(--font-b);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            position: relative;
+        }
+        .season-tab::after {
+            content: '';
+            position: absolute; bottom: 0; left: 20%; right: 20%; height: 3px;
+            background: var(--green-mid);
+            border-radius: 3px 3px 0 0;
+            opacity: 0; transition: opacity .3s;
+        }
+        .season-tab.active {
+            color: var(--green-deep);
+            background: rgba(45, 106, 79, .03);
+        }
+        .season-tab.active::after { opacity: 1; }
+        .season-tab:hover { background: rgba(45, 106, 79, .02); }
+        .season-tab-icon { font-size: 24px; display: block; margin-bottom: 6px; }
+        .season-tab-name { font-weight: 600; }
+        .season-content {
+            padding: 40px;
+            display: none;
+            animation: fadeUp .4s ease;
+        }
+        .season-content.active { display: block; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .season-header {
+            display: flex; align-items: center; gap: 16px;
+            margin-bottom: 28px;
+        }
+        .season-header h3 {
+            font-family: var(--font-h);
+            font-size: 24px; font-weight: 700;
+            color: var(--green-deep);
+        }
+        .season-header p {
+            font-size: 15px; color: var(--text-muted);
+        }
+        .season-tasks {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .season-task {
+            display: flex; align-items: flex-start; gap: 14px;
+            padding: 18px 20px;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            transition: all .3s;
+        }
+        .season-task:hover {
+            border-color: var(--green-soft);
+            background: rgba(45, 106, 79, .02);
+        }
+        .season-task-check {
+            width: 28px; height: 28px; flex-shrink: 0;
+            background: rgba(16, 185, 129, .08);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-top: 2px;
+        }
+        .season-task-check i { width: 14px; height: 14px; color: #10B981; }
+        .season-task-text h4 {
+            font-family: var(--font-h);
+            font-size: 15px; font-weight: 600;
+            color: var(--green-deep);
+            margin-bottom: 4px;
+        }
+        .season-task-text p {
+            font-size: 13px; color: var(--text-muted); line-height: 1.5;
+        }
+        .season-cta {
+            margin-top: 32px;
+            text-align: center;
+        }
+        .season-cta p {
+            font-size: 15px; color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+        .season-cta .highlight-amber { color: var(--amber-dark); font-weight: 600; }
+
+        /* === ABOUT === */
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1.2fr;
+            gap: 60px; align-items: center;
+            margin-top: 48px;
+        }
+        .about-image-wrapper {
+            border-radius: 20px; overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 3/4;
+        }
+        .about-image-wrapper img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .about-signature {
+            position: absolute; bottom: 20px; right: 20px;
+            background: rgba(27, 67, 50, .85);
+            backdrop-filter: blur(8px);
+            padding: 12px 20px;
+            border-radius: var(--radius-sm);
+            color: #fff;
+            font-family: var(--font-h);
+            font-size: 14px;
+        }
+        .about-signature .sig-name {
+            font-weight: 700; font-size: 16px;
+        }
+        .about-signature .sig-role {
+            font-size: 12px; opacity: .7; margin-top: 2px;
+        }
+        .about-text h3 {
+            font-family: var(--font-h);
+            font-size: 22px; font-weight: 600;
+            color: var(--green-deep);
+            margin-bottom: 16px;
+        }
+        .about-text p {
+            font-size: 15.5px; color: var(--text-muted);
+            margin-bottom: 16px; line-height: 1.7;
+        }
+        .about-values {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 16px; margin-top: 28px;
+        }
+        .about-value {
+            display: flex; align-items: flex-start; gap: 10px;
+        }
+        .about-value i { width: 20px; height: 20px; color: var(--green-soft); flex-shrink: 0; margin-top: 2px; }
+        .about-value span {
+            font-size: 14px; font-weight: 500; color: var(--green-deep);
+        }
+
+        /* === COUNTER STATS === */
+        .stats-band {
+            background: var(--green-deep);
+            padding: 64px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .stats-band::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 10% 50%, rgba(116,198,157,.1), transparent 50%),
+                radial-gradient(ellipse at 90% 50%, rgba(212,168,67,.06), transparent 50%);
+        }
+        .stats-grid {
+            max-width: var(--max-w); margin: 0 auto;
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 20px; text-align: center;
+            position: relative;
+        }
+        .stat-item { padding: 16px; }
+        .stat-number {
+            font-family: var(--font-h);
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 700; color: #fff;
+            margin-bottom: 6px;
+        }
+        .stat-number .stat-suffix { font-size: .65em; color: var(--amber); }
+        .stat-label {
+            font-size: 13px; color: rgba(255,255,255,.6);
+            font-weight: 400;
+        }
+
+        /* === AREA / EINSATZGEBIET === */
+        .area { background: var(--bg-warm); }
+        .area-map-container {
+            margin-top: 48px;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .area-visual {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .area-visual h3 {
+            font-family: var(--font-h);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--green-deep);
+            margin-bottom: 24px;
+        }
+        .area-towns {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .area-town {
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 14px;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            font-size: 14px; color: var(--text);
+            border: 1px solid var(--border);
+            transition: all .3s;
+        }
+        .area-town:hover {
+            border-color: var(--green-soft);
+            background: rgba(45, 106, 79, .03);
+        }
+        .area-town i { width: 16px; height: 16px; color: var(--green-soft); }
+        .area-town.primary { font-weight: 600; background: rgba(45, 106, 79, .04); border-color: rgba(45, 106, 79, .15); }
+        .area-info {
+            display: flex; flex-direction: column; gap: 20px;
+        }
+        .area-info-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+        }
+        .area-info-card h4 {
+            font-family: var(--font-h);
+            font-size: 16px; font-weight: 600;
+            color: var(--green-deep);
+            margin-bottom: 12px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .area-info-card h4 i { width: 18px; height: 18px; color: var(--green-soft); }
+        .area-info-card p {
+            font-size: 14px; color: var(--text-muted); line-height: 1.6;
+        }
+
+        /* === CONTACT === */
+        .contact {
+            background: var(--green-deep);
+            padding: 100px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 20%, rgba(116,198,157,.08), transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(212,168,67,.05), transparent 50%);
+        }
+        .contact-inner {
+            max-width: var(--max-w); margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px; align-items: start;
+            position: relative;
+        }
+        .contact-text .section-label { color: var(--amber); }
+        .contact-text .section-title { color: #fff; }
+        .contact-text .section-sub { color: rgba(255,255,255,.65); }
+        .contact-info-items {
+            margin-top: 36px;
+            display: flex; flex-direction: column; gap: 20px;
+        }
+        .contact-info-item {
+            display: flex; align-items: center; gap: 14px;
+        }
+        .contact-info-icon {
+            width: 44px; height: 44px;
+            background: rgba(255,255,255,.08);
+            border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .contact-info-icon i { width: 20px; height: 20px; color: var(--amber); }
+        .contact-info-text {
+            font-size: 15px; color: rgba(255,255,255,.8);
+        }
+        .contact-info-text strong {
+            display: block; color: #fff; font-weight: 600; margin-bottom: 2px;
+        }
+        .contact-info-text a { color: rgba(255,255,255,.8); }
+        .contact-info-text a:hover { color: var(--amber); }
+        .contact-form-card {
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(12px);
+        }
+        .contact-form-card h3 {
+            font-family: var(--font-h);
+            font-size: 22px; font-weight: 700;
+            color: #fff; margin-bottom: 24px;
+        }
+        .form-row {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 16px; margin-bottom: 16px;
+        }
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            font-size: 12px; font-weight: 600; letter-spacing: .08em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.5);
+            margin-bottom: 8px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            font-family: var(--font-b);
+            font-size: 16px;
+            font-weight: 400;
+            transition: all .3s;
+            outline: none;
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,.3);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--amber);
+            background: rgba(255,255,255,.08);
+            box-shadow: 0 0 0 3px rgba(212, 168, 67, .1);
+        }
+        .form-group select { cursor: pointer; }
+        .form-group select option { background: var(--green-deep); color: #fff; }
+        .form-group textarea { min-height: 100px; resize: vertical; }
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--amber);
+            color: var(--green-deep);
+            border: none;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-b);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .3s;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .form-submit:hover {
+            background: var(--amber-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(212, 168, 67, .3);
+        }
+        .form-submit i { width: 18px; height: 18px; }
+        .form-trust {
+            display: flex; gap: 20px; margin-top: 20px;
+            justify-content: center;
+        }
+        .form-trust span {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 12px; color: rgba(255,255,255,.45);
+        }
+        .form-trust i { width: 14px; height: 14px; color: rgba(255,255,255,.35); }
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .form-success.show { display: block; }
+        .form-success-icon {
+            width: 64px; height: 64px;
+            background: rgba(16, 185, 129, .15);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .form-success-icon i { width: 32px; height: 32px; color: #10B981; }
+        .form-success h3 {
+            font-family: var(--font-h);
+            font-size: 22px; color: #fff;
+            margin-bottom: 10px;
+        }
+        .form-success p {
+            color: rgba(255,255,255,.6); font-size: 15px;
+        }
+
+        /* === FOOTER === */
+        .footer {
+            background: #0F2920;
+            padding: 48px 24px 32px;
+            border-top: 1px solid rgba(255,255,255,.04);
+        }
+        .footer-inner {
+            max-width: var(--max-w); margin: 0 auto;
+            display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 20px;
+        }
+        .footer-brand {
+            display: flex; align-items: center; gap: 12px;
+        }
+        .footer-logo-icon {
+            width: 32px; height: 32px;
+            background: rgba(255,255,255,.08);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .footer-logo-icon svg {
+            width: 18px; height: 18px; color: var(--amber);
+        }
+        .footer-brand-text {
+            font-family: var(--font-h);
+            color: rgba(255,255,255,.7);
+            font-size: 14px; font-weight: 600;
+        }
+        .footer-links {
+            display: flex; gap: 24px;
+        }
+        .footer-links a {
+            font-size: 13px; color: rgba(255,255,255,.4);
+            transition: color .3s;
+        }
+        .footer-links a:hover { color: rgba(255,255,255,.7); }
+        .footer-copy {
+            width: 100%; text-align: center;
+            font-size: 12px; color: rgba(255,255,255,.25);
+            margin-top: 24px; padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,.04);
+        }
+        .footer-elevo {
+            font-size: 11px; color: rgba(255,255,255,.15);
+            margin-top: 8px;
+        }
+        .footer-elevo a { color: rgba(255,255,255,.25); }
+        .footer-elevo a:hover { color: rgba(255,255,255,.4); }
+
+        /* === LEGAL OVERLAYS === */
+        .legal-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,.6);
+            backdrop-filter: blur(4px);
+            z-index: 10000;
+            align-items: center; justify-content: center;
+            padding: 24px;
+        }
+        .legal-overlay.show { display: flex; }
+        .legal-content {
+            background: var(--surface);
+            border-radius: 20px;
+            max-width: 700px; width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 40px;
+        }
+        .legal-content h2 {
+            font-family: var(--font-h);
+            font-size: 24px; color: var(--green-deep);
+            margin-bottom: 20px;
+        }
+        .legal-content h3 {
+            font-family: var(--font-h);
+            font-size: 16px; color: var(--green-deep);
+            margin: 20px 0 8px;
+        }
+        .legal-content p {
+            font-size: 14px; color: var(--text-muted);
+            margin-bottom: 12px; line-height: 1.6;
+        }
+        .legal-close {
+            position: absolute; top: 20px; right: 20px;
+            width: 40px; height: 40px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all .3s;
+        }
+        .legal-close:hover {
+            background: var(--bg-warm);
+            transform: rotate(90deg);
+        }
+        .legal-close i { width: 20px; height: 20px; color: var(--text); }
+
+        /* === SCROLL REVEAL === */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: .1s; }
+        .reveal-delay-2 { transition-delay: .2s; }
+        .reveal-delay-3 { transition-delay: .3s; }
+        .reveal-delay-4 { transition-delay: .4s; }
+        .reveal-delay-5 { transition-delay: .5s; }
+
+        /* === CTA BAND === */
+        .cta-band {
+            background: var(--bg-warm);
+            padding: 64px 24px;
+            text-align: center;
+        }
+        .cta-band h2 {
+            font-family: var(--font-h);
+            font-size: clamp(22px, 3vw, 32px);
+            font-weight: 700; color: var(--green-deep);
+            margin-bottom: 8px;
+        }
+        .cta-band p {
+            color: var(--text-muted); font-size: 16px;
+            margin-bottom: 24px;
+        }
+
+        /* === MOBILE === */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hero { min-height: auto; padding: 120px 20px 60px; }
+            .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+            .hero-content { display: block; }
+            .hero-visual { order: -1; }
+            .hero-image-wrapper { aspect-ratio: 16/10; }
+            .hero-badge { bottom: -16px; left: 12px; }
+            .problem-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+            .season-tabs { grid-template-columns: repeat(4, 1fr); }
+            .season-tab { padding: 14px 8px; }
+            .season-tab-name { font-size: 11px; }
+            .season-content { padding: 24px; }
+            .season-tasks { grid-template-columns: 1fr; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-image-wrapper { aspect-ratio: 16/10; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .area-map-container { grid-template-columns: 1fr; }
+            .contact-inner { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-inner { flex-direction: column; text-align: center; }
+            .section { padding: 60px 20px; }
+            .about-values { grid-template-columns: 1fr; }
+            .hero-ctas .btn-primary, .hero-ctas .btn-secondary { width: 100%; justify-content: center; }
+            .area-towns { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .hero-title { font-size: clamp(28px, 8vw, 38px); }
+            .section-title { font-size: clamp(24px, 7vw, 32px); }
+            .atmo-quote { font-size: clamp(18px, 5vw, 22px); }
+            .season-tab-icon { font-size: 18px; }
+            .form-trust { flex-direction: column; align-items: center; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Grain -->
+<svg class="grain" xmlns="http://www.w3.org/2000/svg"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+            <div class="nav-logo-icon">
+                <i data-lucide="leaf"></i>
+            </div>
+            <span class="nav-logo-text">Gartenpflege <span class="siro-accent">SiRo</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="#leistungen">Leistungen</a>
+            <a href="#gartencheck">Gartencheck</a>
+            <a href="#ueber">Über uns</a>
+            <a href="#kontakt" class="nav-cta">Jetzt anfragen</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-leaf hero-leaf-1">🌿</div>
+    <div class="hero-leaf hero-leaf-2">🍃</div>
+    <div class="hero-leaf hero-leaf-3">🌱</div>
+    <div class="hero-inner">
+        <div class="hero-content">
+            <div class="hero-eyebrow reveal">
+                <i data-lucide="map-pin"></i>
+                Linnich & Umgebung
+            </div>
+            <h1 class="hero-title word-reveal" id="heroTitle">
+                <span>Dein</span> <span>Garten</span> <span>verdient</span> <span class="highlight">mehr</span> <span>als</span> <span>nur</span> <span>Rasenmähen.</span>
+            </h1>
+            <p class="hero-sub reveal reveal-delay-1">
+                Von der verwilderten Hecke bis zur kompletten Neuanlage — wir bringen deinen Garten in Form. Persönlich, zuverlässig, direkt aus Linnich-Ederen.
+            </p>
+            <div class="hero-ctas reveal reveal-delay-2">
+                <a href="#kontakt" class="btn-primary">
+                    Kostenlos anfragen
+                    <i data-lucide="arrow-right"></i>
+                </a>
+                <a href="tel:+4915789233453" class="btn-secondary">
+                    <i data-lucide="phone"></i>
+                    Direkt anrufen
+                </a>
+            </div>
+            <div class="hero-trust reveal reveal-delay-3">
+                <span class="hero-trust-item">
+                    <i data-lucide="check-circle"></i>
+                    Kostenloser Vor-Ort-Termin
+                </span>
+                <span class="hero-trust-item">
+                    <i data-lucide="check-circle"></i>
+                    Festpreis-Angebot
+                </span>
+                <span class="hero-trust-item">
+                    <i data-lucide="check-circle"></i>
+                    Flexibel & kurzfristig
+                </span>
+            </div>
+        </div>
+        <div class="hero-visual reveal reveal-delay-1">
+            <div class="hero-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?w=800&q=80" alt="Gepflegter Garten mit sauber geschnittener Hecke und grünem Rasen" loading="eager">
+            </div>
+            <div class="hero-badge">
+                <div class="hero-badge-icon">
+                    <i data-lucide="heart"></i>
+                </div>
+                <div class="hero-badge-text">
+                    <strong>789 Fans auf Facebook</strong>
+                    <span>Lokale Garten-Community</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ATMOSPHERE BAND -->
+<div class="atmo-band">
+    <p class="atmo-quote reveal">
+        „Wir kommen nicht nur zum Mähen. Wir kommen, damit du deinen Garten wieder <span class="q-accent">genießen</span> kannst."
+    </p>
+</div>
+
+<!-- PROBLEM -->
+<section class="section problem" id="problem">
+    <div class="section-inner">
+        <span class="section-label reveal"><i data-lucide="alert-circle"></i> Kennst du das?</span>
+        <h2 class="section-title reveal">Dein Garten wartet nicht. Und du hast keine Zeit.</h2>
+        <p class="section-sub reveal">Unter der Woche keine Energie, am Wochenende kein Bock. Und die Hecke wächst trotzdem weiter.</p>
+        <div class="problem-grid">
+            <div class="problem-card reveal reveal-delay-1">
+                <div class="problem-icon"><i data-lucide="clock"></i></div>
+                <h3>Keine Zeit, kein Plan</h3>
+                <p>Samstag ist zum Erholen da — nicht zum Heckenschneiden. Aber die Nachbarn schauen schon komisch.</p>
+            </div>
+            <div class="problem-card reveal reveal-delay-2">
+                <div class="problem-icon"><i data-lucide="trending-down"></i></div>
+                <h3>Alles wächst, nichts passt</h3>
+                <p>Unkraut im Beet, Moos im Rasen, Sträucher die über den Zaun ragen. Es wird nicht besser von allein.</p>
+            </div>
+            <div class="problem-card reveal reveal-delay-3">
+                <div class="problem-icon"><i data-lucide="help-circle"></i></div>
+                <h3>Wen rufst du an?</h3>
+                <p>Google zeigt dir Firmen aus der Großstadt. Du willst jemanden aus der Region, dem du vertrauen kannst.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="leistungen">
+    <div class="section-inner">
+        <span class="section-label reveal"><i data-lucide="scissors"></i> Leistungen</span>
+        <h2 class="section-title reveal">Von der Hecke bis zur Neuanlage. Alles aus einer Hand.</h2>
+        <p class="section-sub reveal">Wir machen nicht nur sauber — wir machen's richtig. Jeder Garten bekommt genau das, was er braucht.</p>
+        <div class="services-grid">
+            <div class="service-card reveal reveal-delay-1">
+                <div class="service-icon green"><i data-lucide="scissors"></i></div>
+                <h3>Heckenschnitt</h3>
+                <p>Formschnitt, Rückschnitt, Verjüngung — deine Hecke in jeder Höhe sauber geschnitten und fachgerecht entsorgt.</p>
+            </div>
+            <div class="service-card reveal reveal-delay-2">
+                <div class="service-icon green"><i data-lucide="tree-pine"></i></div>
+                <h3>Baum- & Strauchschnitt</h3>
+                <p>Obstbäume, Ziersträucher, Formgehölze. Fachgerechter Schnitt zur richtigen Jahreszeit für gesundes Wachstum.</p>
+            </div>
+            <div class="service-card reveal reveal-delay-3">
+                <div class="service-icon amber"><i data-lucide="flower-2"></i></div>
+                <h3>Beetpflege</h3>
+                <p>Unkraut jäten, Bodenpflege, Bepflanzung, Mulchen. Deine Beete sehen das ganze Jahr über gepflegt aus.</p>
+            </div>
+            <div class="service-card reveal reveal-delay-1">
+                <div class="service-icon green"><i data-lucide="waves"></i></div>
+                <h3>Rasenpflege</h3>
+                <p>Mähen, Vertikutieren, Düngen, Nachsaat. Vom vermoosten Flickenteppich zum satten Grün.</p>
+            </div>
+            <div class="service-card reveal reveal-delay-2">
+                <div class="service-icon earth"><i data-lucide="shovel"></i></div>
+                <h3>Gartengestaltung</h3>
+                <p>Neuanlage, Umgestaltung, Pflasterarbeiten. Wir planen und setzen um — von der Skizze bis zum fertigen Garten.</p>
+            </div>
+            <div class="service-card reveal reveal-delay-3">
+                <div class="service-icon amber"><i data-lucide="sun"></i></div>
+                <h3>Saisonale Pflege</h3>
+                <p>Frühjahrsputz, Herbstlaub, Winterschutz. Dein Garten wird das ganze Jahr über betreut — ohne dass du dran denken musst.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band reveal">
+    <h2>Jeder Garten ist anders. Deiner auch.</h2>
+    <p>Lass uns gemeinsam schauen, was dein Garten braucht — kostenlos und unverbindlich.</p>
+    <a href="#kontakt" class="btn-primary">
+        Kostenlosen Termin vereinbaren
+        <i data-lucide="calendar"></i>
+    </a>
+</div>
+
+<!-- SIGNATURE FEATURE: SEASONAL GARTENCHECK -->
+<section class="section gartencheck" id="gartencheck">
+    <div class="section-inner">
+        <span class="section-label reveal"><i data-lucide="calendar-check"></i> Interaktiver Gartencheck</span>
+        <h2 class="section-title reveal">Was braucht dein Garten gerade?</h2>
+        <p class="section-sub reveal">Jede Jahreszeit hat ihre Aufgaben. Finde heraus, was jetzt ansteht — und lass uns das für dich erledigen.</p>
+        <div class="gartencheck-container reveal">
+            <div class="season-tabs">
+                <button class="season-tab" data-season="spring" onclick="switchSeason('spring')">
+                    <span class="season-tab-icon">🌱</span>
+                    <span class="season-tab-name">Frühling</span>
+                </button>
+                <button class="season-tab" data-season="summer" onclick="switchSeason('summer')">
+                    <span class="season-tab-icon">☀️</span>
+                    <span class="season-tab-name">Sommer</span>
+                </button>
+                <button class="season-tab" data-season="autumn" onclick="switchSeason('autumn')">
+                    <span class="season-tab-icon">🍂</span>
+                    <span class="season-tab-name">Herbst</span>
+                </button>
+                <button class="season-tab" data-season="winter" onclick="switchSeason('winter')">
+                    <span class="season-tab-icon">❄️</span>
+                    <span class="season-tab-name">Winter</span>
+                </button>
+            </div>
+
+            <!-- SPRING -->
+            <div class="season-content" data-season="spring">
+                <div class="season-header">
+                    <div>
+                        <h3>Frühjahrsstart — Jetzt die Basis legen</h3>
+                        <p>Nach dem Winter braucht dein Garten einen Neustart. Diese Aufgaben stehen jetzt an:</p>
+                    </div>
+                </div>
+                <div class="season-tasks">
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Rasen vertikutieren & düngen</h4>
+                            <p>Moos und Filz entfernen, den Boden belüften und mit Langzeitdünger versorgen.</p>
+                        </div>
+                    </div>
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Beete säubern & vorbereiten</h4>
+                            <p>Altes Laub entfernen, Boden lockern, neue Bepflanzung planen und umsetzen.</p>
+                        </div>
+                    </div>
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Sträucher zurückschneiden</h4>
+                            <p>Formschnitt und Verjüngungsschnitt für kräftigen Neuaustrieb.</p>
+                        </div>
+                    </div>
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Winterschäden beseitigen</h4>
+                            <p>Frostschäden an Pflanzen, kaputte Rasenkanten, verschobene Steine reparieren.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="season-cta">
+                    <p>Alles Aufgaben, die <span class="highlight-amber">wir für dich übernehmen</span> können.</p>
+                    <a href="#kontakt" class="btn-primary">Frühjahrs-Termin anfragen <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- SUMMER -->
+            <div class="season-content" data-season="summer">
+                <div class="season-header">
+                    <div>
+                        <h3>Sommerpflege — Alles wächst, alles blüht</h3>
+                        <p>Hochsaison im Garten. Jetzt heißt es: Rasen mähen, Hecken schneiden, Beete pflegen.</p>
+                    </div>
+                </div>
+                <div class="season-tasks">
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Regelmäßiger Rasenschnitt</h4>
+                            <p>Wöchentlich oder zweiwöchentlich — satte Grünfläche statt Wildwiese.</p>
+                        </div>
+                    </div>
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Heckenschnitt (Johanni-Schnitt)</h4>
+                            <p>Ab Ende Juni darf wieder geschnitten werden. Saubere Form für den Rest des Sommers.</p>
+                        </div>
+                    </div>
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Unkraut in Schach halten</h4>
+                            <p>Beete jäten, Fugen reinigen, Mulchschicht erneuern — bevor alles zuwächst.</p>
+                        </div>
+                    </div>
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Verblühtes entfernen</h4>
+                            <p>Abgeblühte Stauden zurückschneiden fördert eine zweite Blüte im Spätsommer.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="season-cta">
+                    <p>Den Sommer <span class="highlight-amber">genießen statt arbeiten</span> — wir kümmern uns.</p>
+                    <a href="#kontakt" class="btn-primary">Sommer-Pflege anfragen <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- AUTUMN -->
+            <div class="season-content" data-season="autumn">
+                <div class="season-header">
+                    <div>
+                        <h3>Herbstputz — Den Garten winterfest machen</h3>
+                        <p>Bevor der Frost kommt, muss der Garten vorbereitet werden. Jetzt die Weichen stellen.</p>
+                    </div>
+                </div>
+                <div class="season-tasks">
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Laub entfernen & kompostieren</h4>
+                            <p>Rasen, Beete und Wege von Laub befreien. Auf dem Rasen fördert Laub sonst Fäulnis.</p>
+                        </div>
+                    </div>
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Letzte Rasendüngung</h4>
+                            <p>Kaliumbetonter Herbstdünger stärkt die Grasnarbe für den Winter.</p>
+                        </div>
+                    </div>
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Rückschnitt & Winterschutz</h4>
+                            <p>Empfindliche Pflanzen abdecken, Stauden zurückschneiden, Rosen anhäufeln.</p>
+                        </div>
+                    </div>
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Neupflanzungen setzen</h4>
+                            <p>Herbst ist ideale Pflanzzeit für Bäume, Sträucher und Frühlingsblüher.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="season-cta">
+                    <p>Mach deinen Garten <span class="highlight-amber">winterfest</span> — ohne selbst im Regen zu stehen.</p>
+                    <a href="#kontakt" class="btn-primary">Herbst-Termin anfragen <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- WINTER -->
+            <div class="season-content" data-season="winter">
+                <div class="season-header">
+                    <div>
+                        <h3>Winterzeit — Planen, schneiden, vorbereiten</h3>
+                        <p>Auch im Winter gibt es im Garten zu tun. Und: jetzt ist die beste Zeit zum Planen.</p>
+                    </div>
+                </div>
+                <div class="season-tasks">
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Baumschnitt (Obstbäume)</h4>
+                            <p>Im Winterschlaf ist der beste Zeitpunkt für den Erziehungs- und Auslichtungsschnitt.</p>
+                        </div>
+                    </div>
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Gartenplanung fürs Frühjahr</h4>
+                            <p>Neue Beete planen, Umgestaltung besprechen, Material bestellen — jetzt in Ruhe.</p>
+                        </div>
+                    </div>
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Winterschutz kontrollieren</h4>
+                            <p>Abdeckungen prüfen, Schneelasten von Sträuchern schütteln, Frostschäden begutachten.</p>
+                        </div>
+                    </div>
+                    <div class="season-task">
+                        <div class="season-task-check"><i data-lucide="check"></i></div>
+                        <div class="season-task-text">
+                            <h4>Geräte & Werkzeug warten</h4>
+                            <p>Die ruhige Zeit nutzen: Geräte reinigen, schärfen, auf die neue Saison vorbereiten.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="season-cta">
+                    <p>Nutze die ruhige Zeit — <span class="highlight-amber">plane jetzt für den Frühling</span>.</p>
+                    <a href="#kontakt" class="btn-primary">Beratungstermin anfragen <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="ueber">
+    <div class="section-inner">
+        <div class="about-grid">
+            <div class="about-image-wrapper reveal">
+                <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&q=80" alt="Gartenarbeit mit professionellem Werkzeug in einem gepflegten Garten" loading="lazy">
+                <div class="about-signature">
+                    <div class="sig-name">Simon Rothkranz</div>
+                    <div class="sig-role">Inhaber · Gartenpflege SiRo</div>
+                </div>
+            </div>
+            <div class="about-text reveal reveal-delay-1">
+                <span class="section-label"><i data-lucide="user"></i> Über SiRo</span>
+                <h3>Nicht irgendeine Firma. Dein Gärtner aus der Nachbarschaft.</h3>
+                <p>Gartenpflege SiRo — das ist Simon Rothkranz aus Linnich-Ederen. Kein Konzern, kein Callcenter, kein anonymes Team. Wenn du anrufst, gehst du direkt mit dem Mensch, der auch bei dir im Garten steht.</p>
+                <p>Was als Leidenschaft fürs Grüne begann, ist heute ein verlässlicher Partner für Gartenbesitzer in der ganzen Region. Von der kleinen Beetpflege bis zur kompletten Gartenumgestaltung — persönlich, flexibel und mit Blick für's Detail.</p>
+                <p>Und das Besondere: Du bekommst nicht nur saubere Arbeit, sondern auch ehrliche Beratung. Was dein Garten wirklich braucht — und was nicht.</p>
+                <div class="about-values">
+                    <div class="about-value">
+                        <i data-lucide="check-circle"></i>
+                        <span>Persönlicher Ansprechpartner</span>
+                    </div>
+                    <div class="about-value">
+                        <i data-lucide="check-circle"></i>
+                        <span>Flexibel & kurzfristig</span>
+                    </div>
+                    <div class="about-value">
+                        <i data-lucide="check-circle"></i>
+                        <span>Festpreis ohne Überraschungen</span>
+                    </div>
+                    <div class="about-value">
+                        <i data-lucide="check-circle"></i>
+                        <span>Direkt aus der Region</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+    <div class="stats-grid">
+        <div class="stat-item reveal">
+            <div class="stat-number"><span class="counter" data-target="789">0</span><span class="stat-suffix">+</span></div>
+            <div class="stat-label">Facebook-Fans</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+            <div class="stat-number"><span class="counter" data-target="100">0</span><span class="stat-suffix">%</span></div>
+            <div class="stat-label">Persönlicher Service</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+            <div class="stat-number"><span class="counter" data-target="30">0</span><span class="stat-suffix">km</span></div>
+            <div class="stat-label">Einsatzradius</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+            <div class="stat-number"><span class="counter" data-target="365">0</span></div>
+            <div class="stat-label">Tage im Jahr erreichbar</div>
+        </div>
+    </div>
+</div>
+
+<!-- EINSATZGEBIET -->
+<section class="section area" id="einsatzgebiet">
+    <div class="section-inner">
+        <span class="section-label reveal"><i data-lucide="map-pin"></i> Einsatzgebiet</span>
+        <h2 class="section-title reveal">Aus Linnich. Für die ganze Region.</h2>
+        <p class="section-sub reveal">Wir sind in wenigen Minuten bei dir — egal ob in Linnich, Jülich, Aldenhoven oder den umliegenden Orten.</p>
+        <div class="area-map-container">
+            <div class="area-visual reveal">
+                <h3>Unsere Einsatzorte</h3>
+                <div class="area-towns">
+                    <div class="area-town primary"><i data-lucide="home"></i> Linnich-Ederen</div>
+                    <div class="area-town"><i data-lucide="map-pin"></i> Jülich</div>
+                    <div class="area-town"><i data-lucide="map-pin"></i> Aldenhoven</div>
+                    <div class="area-town"><i data-lucide="map-pin"></i> Titz</div>
+                    <div class="area-town"><i data-lucide="map-pin"></i> Hückelhoven</div>
+                    <div class="area-town"><i data-lucide="map-pin"></i> Heinsberg</div>
+                    <div class="area-town"><i data-lucide="map-pin"></i> Erkelenz</div>
+                    <div class="area-town"><i data-lucide="map-pin"></i> Baesweiler</div>
+                    <div class="area-town"><i data-lucide="map-pin"></i> Geilenkirchen</div>
+                    <div class="area-town"><i data-lucide="map-pin"></i> Inden</div>
+                </div>
+            </div>
+            <div class="area-info reveal reveal-delay-1">
+                <div class="area-info-card">
+                    <h4><i data-lucide="clock"></i> Schnell vor Ort</h4>
+                    <p>Unser Standort in Linnich-Ederen liegt zentral im Kreis Düren. Die meisten Kunden erreichen wir in unter 20 Minuten.</p>
+                </div>
+                <div class="area-info-card">
+                    <h4><i data-lucide="truck"></i> Alles dabei</h4>
+                    <p>Werkzeug, Maschinen, Entsorgung — wir kommen fertig ausgestattet. Du musst nichts vorbereiten oder bereitstellen.</p>
+                </div>
+                <div class="area-info-card">
+                    <h4><i data-lucide="phone"></i> Kurze Wege</h4>
+                    <p>Ruf einfach an oder schreib uns. Kein Warteschleifen-Marathon, sondern direkt Simon am Telefon.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+    <div class="contact-inner">
+        <div class="contact-text">
+            <span class="section-label reveal"><i data-lucide="book-open"></i> Letzte Seite</span>
+            <h2 class="section-title reveal">Hier endet die Website. Hier beginnt dein Garten.</h2>
+            <p class="section-sub reveal">Erzähl uns kurz, was dein Garten braucht. Wir melden uns innerhalb von 24 Stunden mit einem kostenlosen Vor-Ort-Termin.</p>
+            <div class="contact-info-items reveal">
+                <div class="contact-info-item">
+                    <div class="contact-info-icon"><i data-lucide="phone"></i></div>
+                    <div class="contact-info-text">
+                        <strong>Direkt anrufen</strong>
+                        <a href="tel:+4915789233453">0157 892 334 53</a>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-info-icon"><i data-lucide="mail"></i></div>
+                    <div class="contact-info-text">
+                        <strong>E-Mail schreiben</strong>
+                        <a href="mailto:gartenpflege-siro@web.de">gartenpflege-siro@web.de</a>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-info-icon"><i data-lucide="map-pin"></i></div>
+                    <div class="contact-info-text">
+                        <strong>Standort</strong>
+                        Brunnenstraße 6, 52441 Linnich-Ederen
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="reveal reveal-delay-1">
+            <div class="contact-form-card" id="formCard">
+                <h3>Kostenlos anfragen</h3>
+                <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="DEIN_KEY_HIER">
+                    <input type="hidden" name="subject" value="Neue Anfrage über gartenpflege-siro.de">
+                    <input type="hidden" name="from_name" value="Gartenpflege SiRo Website">
+                    <input type="checkbox" name="botcheck" style="display:none">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Vorname</label>
+                            <input type="text" name="vorname" placeholder="Max" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nachname</label>
+                            <input type="text" name="nachname" placeholder="Mustermann" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>E-Mail</label>
+                        <input type="email" name="email" placeholder="max@beispiel.de" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Wobei können wir helfen?</label>
+                        <select name="thema" required>
+                            <option value="" disabled selected>Bitte auswählen</option>
+                            <option value="Heckenschnitt">Heckenschnitt</option>
+                            <option value="Rasenpflege">Rasenpflege</option>
+                            <option value="Baumschnitt">Baum- & Strauchschnitt</option>
+                            <option value="Beetpflege">Beetpflege</option>
+                            <option value="Gartengestaltung">Gartengestaltung / Neuanlage</option>
+                            <option value="Komplett-Pflege">Regelmäßige Komplett-Pflege</option>
+                            <option value="Sonstiges">Sonstiges</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nachricht (optional)</label>
+                        <textarea name="nachricht" placeholder="Beschreib kurz, was ansteht..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">
+                        Anfrage absenden
+                        <i data-lucide="send"></i>
+                    </button>
+                    <div class="form-trust">
+                        <span><i data-lucide="shield-check"></i> Kostenlos & unverbindlich</span>
+                        <span><i data-lucide="clock"></i> Antwort in 24h</span>
+                        <span><i data-lucide="lock"></i> Daten bleiben bei uns</span>
+                    </div>
+                </form>
+            </div>
+            <div class="form-success" id="formSuccess">
+                <div class="form-success-icon"><i data-lucide="check-circle"></i></div>
+                <h3>Anfrage gesendet!</h3>
+                <p>Wir melden uns innerhalb von 24 Stunden bei dir. Bis bald im Garten!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo-icon">
+                <i data-lucide="leaf"></i>
+            </div>
+            <span class="footer-brand-text">Gartenpflege SiRo</span>
+        </div>
+        <div class="footer-links">
+            <a href="#" onclick="openLegal('impressum'); return false;">Impressum</a>
+            <a href="#" onclick="openLegal('datenschutz'); return false;">Datenschutz</a>
+            <a href="https://www.facebook.com/GartenpflegeSiRo/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+        <div class="footer-copy">
+            &copy; 2026 Gartenpflege SiRo · Simon Rothkranz · Alle Rechte vorbehalten.
+            <div class="footer-elevo">Website by <a href="https://elevo.solutions" target="_blank" rel="noopener">ELEVO</a></div>
+        </div>
+    </div>
+</footer>
+
+<!-- LEGAL: IMPRESSUM -->
+<div class="legal-overlay" id="impressum">
+    <button class="legal-close" onclick="closeLegal('impressum')"><i data-lucide="x"></i></button>
+    <div class="legal-content">
+        <h2>Impressum</h2>
+        <h3>Angaben gemäß § 5 TMG</h3>
+        <p>Gartenpflege SiRo<br>Inh. Simon Rothkranz<br>Brunnenstraße 6<br>52441 Linnich-Ederen</p>
+        <h3>Kontakt</h3>
+        <p>Telefon: +49 (0) 2462-4126<br>Mobil: +49 (0) 157-89233453<br>E-Mail: gartenpflege-siro@web.de</p>
+        <h3>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h3>
+        <p>Simon Rothkranz<br>Brunnenstraße 6<br>52441 Linnich-Ederen</p>
+        <h3>Streitschlichtung</h3>
+        <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit. Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+        <h3>Haftung für Inhalte</h3>
+        <p>Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen.</p>
+    </div>
+</div>
+
+<!-- LEGAL: DATENSCHUTZ -->
+<div class="legal-overlay" id="datenschutz">
+    <button class="legal-close" onclick="closeLegal('datenschutz')"><i data-lucide="x"></i></button>
+    <div class="legal-content">
+        <h2>Datenschutzerklärung</h2>
+        <h3>1. Verantwortlicher</h3>
+        <p>Gartenpflege SiRo, Inh. Simon Rothkranz, Brunnenstraße 6, 52441 Linnich-Ederen. E-Mail: gartenpflege-siro@web.de</p>
+        <h3>2. Hosting</h3>
+        <p>Diese Website wird bei einem deutschen Hosting-Anbieter gehostet. Die Server befinden sich in Deutschland.</p>
+        <h3>3. Kontaktformular</h3>
+        <p>Wenn du uns per Kontaktformular Anfragen zukommen lässt, werden deine Angaben aus dem Anfrageformular inklusive der von dir dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne deine Einwilligung weiter. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+        <h3>4. Google Fonts</h3>
+        <p>Diese Seite nutzt zur einheitlichen Darstellung von Schriftarten Google Fonts. Beim Aufruf einer Seite lädt dein Browser die benötigten Fonts direkt von Google. Anbieter: Google Ireland Limited. Datenschutzerklärung: https://policies.google.com/privacy</p>
+        <h3>5. Deine Rechte</h3>
+        <p>Du hast jederzeit das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner personenbezogenen Daten. Wende dich dazu an gartenpflege-siro@web.de.</p>
+    </div>
+</div>
+
+<script>
+    // === LUCIDE ICONS ===
+    lucide.createIcons();
+
+    // === SCROLL PROGRESS ===
+    window.addEventListener('scroll', () => {
+        const h = document.documentElement;
+        const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+        document.getElementById('scrollProgress').style.width = pct + '%';
+    });
+
+    // === NAV SCROLL ===
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // === SCROLL REVEAL ===
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                revealObs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    // === HERO WORD REVEAL ===
+    const heroTitle = document.getElementById('heroTitle');
+    if (heroTitle) {
+        const spans = heroTitle.querySelectorAll('span');
+        spans.forEach((span, i) => {
+            span.style.opacity = '0';
+            span.style.transform = 'translateY(16px)';
+            span.style.transition = `opacity .5s ease ${i * .08}s, transform .5s ease ${i * .08}s`;
+        });
+        setTimeout(() => {
+            spans.forEach(span => {
+                span.style.opacity = '1';
+                span.style.transform = 'translateY(0)';
+            });
+        }, 300);
+    }
+
+    // === SEASONAL GARTENCHECK ===
+    function getCurrentSeason() {
+        const m = new Date().getMonth();
+        if (m >= 2 && m <= 4) return 'spring';
+        if (m >= 5 && m <= 7) return 'summer';
+        if (m >= 8 && m <= 10) return 'autumn';
+        return 'winter';
+    }
+
+    function switchSeason(season) {
+        document.querySelectorAll('.season-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.season-content').forEach(c => c.classList.remove('active'));
+        document.querySelector(`.season-tab[data-season="${season}"]`).classList.add('active');
+        document.querySelector(`.season-content[data-season="${season}"]`).classList.add('active');
+        lucide.createIcons();
+    }
+
+    // Auto-detect current season on load
+    switchSeason(getCurrentSeason());
+
+    // === ANIMATED COUNTERS ===
+    const counters = document.querySelectorAll('.counter');
+    const counterObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const target = parseInt(el.dataset.target);
+                const duration = 1400;
+                const start = performance.now();
+                const animate = (now) => {
+                    const elapsed = now - start;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const ease = 1 - Math.pow(1 - progress, 3);
+                    el.textContent = Math.round(target * ease);
+                    if (progress < 1) requestAnimationFrame(animate);
+                };
+                requestAnimationFrame(animate);
+                counterObs.unobserve(el);
+            }
+        });
+    }, { threshold: 0.5 });
+    counters.forEach(c => counterObs.observe(c));
+
+    // === FORM HANDLING ===
+    const form = document.getElementById('contactForm');
+    if (form) {
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('.form-submit');
+            btn.innerHTML = '<i data-lucide="loader" class="spin"></i> Wird gesendet...';
+            btn.disabled = true;
+            try {
+                const res = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form)
+                });
+                if (res.ok) {
+                    document.getElementById('formCard').style.display = 'none';
+                    const success = document.getElementById('formSuccess');
+                    success.classList.add('show');
+                    lucide.createIcons();
+                }
+            } catch (err) {
+                btn.innerHTML = 'Anfrage absenden <i data-lucide="send"></i>';
+                btn.disabled = false;
+                lucide.createIcons();
+            }
+        });
+    }
+
+    // === LEGAL OVERLAYS ===
+    function openLegal(id) {
+        document.getElementById(id).classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLegal(id) {
+        document.getElementById(id).classList.remove('show');
+        document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.legal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeLegal(overlay.id);
+        });
+    });
+
+    // === SCROLL RESTORATION ===
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
+    // === SMOOTH SCROLL FOR ANCHOR LINKS ===
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
